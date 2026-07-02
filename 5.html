@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: #992c2c;
+            color: white;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        input {
+            width: 250px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        ul {
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+            margin: 10px auto;
+            padding: 10px;
+            width: 400px;
+            background: white;
+            color: black;
+            border-radius: 5px;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>📝 Todo List</h2>
+
+    <input type="text" id="task" placeholder="Enter Task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        function addTask() {
+
+            let task = document.getElementById("task");
+
+            if (task.value == "") {
+                alert("Please Enter Task");
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            li.innerHTML =
+                `<span>${task.value}</span>
+
+                <button onclick="editTask(this)">Edit</button>
+
+                <button onclick="completeTask(this)">✔</button>
+
+                <button onclick="deleteTask(this)">❌</button>`;
+
+            document.getElementById("list").appendChild(li);
+
+            task.value = "";
+        }
+
+        function deleteTask(btn) {
+            btn.parentElement.remove();
+        }
+
+        function completeTask(btn) {
+            btn.parentElement.querySelector("span").classList.toggle("done");
+        }
+
+        function editTask(btn) {
+
+            let span = btn.parentElement.querySelector("span");
+
+            let newTask = prompt("Edit Task", span.innerHTML);
+
+            if (newTask != "" && newTask != null) {
+                span.innerHTML = newTask;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
